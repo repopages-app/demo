@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" width="1000" height="360" font-family="Helvetica, Arial, sans-serif">
+  <title>RepoPages architecture</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#44546f"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="360" fill="#ffffff"/>
+
+  <!-- Atlassian Cloud boundary -->
+  <rect x="540" y="40" width="440" height="230" rx="14" fill="#f4f8ff" stroke="#85b8ff" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="760" y="66" font-size="14" fill="#0c66e4" text-anchor="middle" font-weight="bold">Atlassian Cloud</text>
+
+  <!-- Boxes -->
+  <rect x="20" y="110" width="200" height="110" rx="10" fill="#ffffff" stroke="#44546f" stroke-width="1.5"/>
+  <text x="120" y="150" font-size="17" fill="#172b4d" text-anchor="middle" font-weight="bold">Git repository</text>
+  <text x="120" y="176" font-size="13" fill="#44546f" text-anchor="middle">Markdown in docs/</text>
+  <text x="120" y="196" font-size="13" fill="#44546f" text-anchor="middle">images and diagrams</text>
+
+  <rect x="290" y="110" width="200" height="110" rx="10" fill="#ffffff" stroke="#44546f" stroke-width="1.5"/>
+  <text x="390" y="150" font-size="17" fill="#172b4d" text-anchor="middle" font-weight="bold">Your CI</text>
+  <text x="390" y="176" font-size="13" fill="#44546f" text-anchor="middle">GitHub Actions, GitLab CI</text>
+  <text x="390" y="196" font-size="13" fill="#44546f" text-anchor="middle">renders diagrams, signs</text>
+
+  <rect x="560" y="110" width="180" height="110" rx="10" fill="#e9f2ff" stroke="#0c66e4" stroke-width="1.5"/>
+  <text x="650" y="150" font-size="17" fill="#172b4d" text-anchor="middle" font-weight="bold">RepoPages</text>
+  <text x="650" y="176" font-size="13" fill="#44546f" text-anchor="middle">runs on Forge</text>
+  <text x="650" y="196" font-size="13" fill="#44546f" text-anchor="middle">verifies the signature</text>
+
+  <rect x="790" y="110" width="170" height="110" rx="10" fill="#dcfff1" stroke="#1f845a" stroke-width="1.5"/>
+  <text x="875" y="150" font-size="17" fill="#172b4d" text-anchor="middle" font-weight="bold">Confluence</text>
+  <text x="875" y="176" font-size="13" fill="#44546f" text-anchor="middle">one page per file</text>
+  <text x="875" y="196" font-size="13" fill="#44546f" text-anchor="middle">searchable, exportable</text>
+
+  <!-- Flow -->
+  <line x1="222" y1="165" x2="286" y2="165" stroke="#44546f" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="254" y="155" font-size="12" fill="#44546f" text-anchor="middle">push</text>
+  <line x1="492" y1="165" x2="556" y2="165" stroke="#44546f" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="524" y="155" font-size="12" fill="#44546f" text-anchor="middle">signed</text>
+  <line x1="742" y1="165" x2="786" y2="165" stroke="#44546f" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="764" y="155" font-size="12" fill="#44546f" text-anchor="middle">write</text>
+
+  <!-- No connection back to the Git host -->
+  <path d="M650 222 C650 320, 120 320, 120 222" fill="none" stroke="#c9372c" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <circle cx="385" cy="296" r="13" fill="#ffffff" stroke="#c9372c" stroke-width="1.5"/>
+  <line x1="377" y1="288" x2="393" y2="304" stroke="#c9372c" stroke-width="2"/>
+  <line x1="393" y1="288" x2="377" y2="304" stroke="#c9372c" stroke-width="2"/>
+  <text x="385" y="338" font-size="13" fill="#c9372c" text-anchor="middle">RepoPages never connects to your Git host: no token, no OAuth grant</text>
+</svg>

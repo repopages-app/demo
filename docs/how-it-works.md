@@ -2,6 +2,10 @@
 
 RepoPages never connects to your Git host. Your CI does the work: it reads the changed files from the commit, signs the payload with the mapping's secret, and sends it to the sync URL. RepoPages verifies the signature and writes the pages.
 
+![RepoPages architecture: Git repository, your CI, RepoPages on Atlassian Forge, Confluence](img/architecture.svg)
+
+The diagram above is an SVG file in `docs/img/`, drawn in a diagram editor. RepoPages uploads it as an attachment of this page, like any local image. The diagram below is Mermaid code, rendered on the CI runner.
+
 ```mermaid
 sequenceDiagram
     participant Dev as Developer
@@ -26,6 +30,7 @@ sequenceDiagram
 | `sha`, `ref` | The commit and branch, shown in the page byline |
 | `files[]` | Each changed Markdown file with its action: added, modified, removed or renamed |
 | `diagrams[]` | SVGs rendered on the runner for the Mermaid and PlantUML blocks in each file |
+| `images[]` | The local images each file uses (PNG, JPEG, GIF, WebP or SVG), read from the commit |
 
 ## What RepoPages does with it
 

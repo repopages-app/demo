@@ -1,7 +1,7 @@
 # Agent instructions
 
 ## Documentation lives in docs/ and is published to Confluence from main
-Pages are Markdown files. Diagrams are Mermaid fences.
+Pages are Markdown files. Diagrams are Mermaid fences. Images exported from other tools (draw.io, Excalidraw, screenshots) go in docs/img/ and are linked with relative paths.
 
 ## Code areas and the pages that describe them
 - src/sync/        → docs/how-it-works.md (sequence diagram and the "What a push contains" table)
