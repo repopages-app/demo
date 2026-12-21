@@ -127,7 +127,8 @@ const result = JSON.parse(text);
 const outdated = result.pages.filter((p) => p.status === "outdated");
 let report = "### Docs check\n\n";
 if (outdated.length === 0) {
-  report += `All ${result.pages.length} mapped pages still match the code:\n\n${result.pages.map((p) => `- \`${p.path}\``).join("\n")}\n`;
+  const n = result.pages.length;
+  report += `${n === 1 ? "The mapped page still matches" : `All ${n} mapped pages still match`} the code:\n\n${result.pages.map((p) => `- \`${p.path}\``).join("\n")}\n`;
 } else {
   report += `${outdated.length} of ${result.pages.length} mapped pages no longer match the code.\n`;
   for (const p of result.pages) {
@@ -141,6 +142,8 @@ if (outdated.length === 0) {
     }
   }
 }
+const { input_tokens: tin = 0, output_tokens: tout = 0 } = response.usage ?? {};
+report += `\n<sub>Checked by ${response.model} · ${tin} input and ${tout} output tokens</sub>\n`;
 fs.writeFileSync(reportPath, report);
 console.log(report);
 process.exit(outdated.length ? 1 : 0);
