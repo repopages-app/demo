@@ -6,7 +6,7 @@ Pages are Markdown files. Diagrams are Mermaid fences. Images exported from othe
 ## Code areas and the pages that describe them
 - .github/workflows/repopages.yml → docs/getting-started.md, docs/how-it-works.md (the workflow in step 3, what a push sends)
 - .github/workflows/docs-check.yml → docs/guides/docs-check.md
-- .github/docs-check/ → docs/guides/docs-check.md
+- .github/docs-check/check.mjs → docs/guides/docs-check.md
 
 One line per code area: a path (a folder ends with /), an arrow, then the pages. The docs check in CI reads these lines.
 
