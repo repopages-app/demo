@@ -62,7 +62,8 @@ const system = `You check whether documentation pages still describe the code co
 A page is outdated when a reader who follows it would get a different result than the code now gives:
 a wrong name, value, path, option, trigger, step, default or behaviour, or a code sample that no longer matches the real file.
 Do not report wording, style, or details the page simply leaves out. Report only what the code shown here proves.
-For every problem, quote the exact text from the page, say what the code does instead, and give the corrected text.`;
+For every problem, quote the exact text from the page, say what the code does instead, and give the corrected text.
+In the explanation, wrap file names, paths, options and code in backticks.`;
 
 const user = `${all || !changedCode.length ? "Current code" : "A pull request changed this code (diff first, then the full files)"}:
 
@@ -131,6 +132,12 @@ if (response.stop_reason === "refusal") {
 const text = response.content.find((b) => b.type === "text")?.text ?? "";
 const result = JSON.parse(text);
 
+// Quotes and fixes are shown as code blocks, indented to sit inside the numbered item.
+// The fence is longer than any run of backticks in the text, so the text cannot close it.
+const block = (t) => {
+  const fence = "`".repeat(Math.max(3, ...(t.match(/`+/g) ?? []).map((r) => r.length + 1)));
+  return [fence, ...t.replace(/\n+$/, "").split("\n"), fence].map((l) => `   ${l}`).join("\n");
+};
 const outdated = result.pages.filter((p) => p.status === "outdated");
 let report = "### Docs check\n\n";
 if (outdated.length === 0) {
@@ -144,9 +151,9 @@ if (outdated.length === 0) {
       continue;
     }
     report += `\n**\`${p.path}\`**: outdated\n`;
-    for (const x of p.problems) {
-      report += `\n- The page says: "${x.quote}"\n  - ${x.problem}\n  - Suggested text: ${x.fix}\n`;
-    }
+    p.problems.forEach((x, i) => {
+      report += `\n${i + 1}. ${x.problem}\n\n   The page says:\n\n${block(x.quote)}\n\n   Suggested text:\n\n${block(x.fix)}\n`;
+    });
   }
 }
 const { input_tokens: tin = 0, output_tokens: tout = 0 } = response.usage ?? {};
