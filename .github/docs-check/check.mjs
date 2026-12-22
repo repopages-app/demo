@@ -63,7 +63,8 @@ A page is outdated when a reader who follows it would get a different result tha
 a wrong name, value, path, option, trigger, step, default or behaviour, or a code sample that no longer matches the real file.
 Do not report wording, style, or details the page simply leaves out. Report only what the code shown here proves.
 For every problem, quote the exact text from the page, say what the code does instead, and give the corrected text.
-In the explanation, wrap file names, paths, options and code in backticks.`;
+In the explanation, wrap file names, paths, options and code in backticks.
+When you quote or correct a code sample, give only its lines, without the Markdown fence lines around it.`;
 
 const user = `${all || !changedCode.length ? "Current code" : "A pull request changed this code (diff first, then the full files)"}:
 
@@ -134,9 +135,12 @@ const result = JSON.parse(text);
 
 // Quotes and fixes are shown as code blocks, indented to sit inside the numbered item.
 // The fence is longer than any run of backticks in the text, so the text cannot close it.
+// Drops a fence line the model copied from the page, such as ```yaml at the start and ``` at the end.
+const unfence = (t) => t.replace(/\n+$/, "").replace(/^\s*(`{3,}|~{3,})[^\n]*\n/, "").replace(/\n\s*(`{3,}|~{3,})\s*$/, "");
 const block = (t) => {
+  t = unfence(t);
   const fence = "`".repeat(Math.max(3, ...(t.match(/`+/g) ?? []).map((r) => r.length + 1)));
-  return [fence, ...t.replace(/\n+$/, "").split("\n"), fence].map((l) => `   ${l}`).join("\n");
+  return [fence, ...t.split("\n"), fence].map((l) => `   ${l}`).join("\n");
 };
 const outdated = result.pages.filter((p) => p.status === "outdated");
 let report = "### Docs check\n\n";
