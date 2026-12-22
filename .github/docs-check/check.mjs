@@ -1,7 +1,7 @@
 // Docs check: asks Claude whether the documentation pages mapped in AGENTS.md
-// still describe the code that a pull request changes.
+// still describe the code, for the pages a pull request touches.
 //
-//   node .github/docs-check/check.mjs --base=origin/main   pull request mode: only code changed since base
+//   node .github/docs-check/check.mjs --base=origin/main   pull request mode: pages whose code or text changed since base
 //   node .github/docs-check/check.mjs --all                every mapping, against the whole current code
 //   add --dry-run to print what would be sent, without calling the API
 //
@@ -36,19 +36,26 @@ function readMap() {
 const covers = (file, code) => (code.endsWith("/") ? file.startsWith(code) : file === code);
 
 const map = readMap();
-const files = all ? lines(git("ls-files")) : lines(git("diff", "--name-only", `${base}...HEAD`));
-const codeFiles = files.filter((f) => map.some((m) => covers(f, m.code)) && fs.existsSync(f));
-const docs = [...new Set(map.filter((m) => codeFiles.some((f) => covers(f, m.code))).flatMap((m) => m.docs))];
+const tracked = lines(git("ls-files"));
+const changed = all ? tracked : lines(git("diff", "--name-only", `${base}...HEAD`));
+// A page is checked when its mapped code changed, or when the page itself changed.
+const docs = [...new Set([
+  ...map.filter((m) => changed.some((f) => covers(f, m.code))).flatMap((m) => m.docs),
+  ...changed.filter((f) => map.some((m) => m.docs.includes(f))),
+])].filter((d) => fs.existsSync(d));
+// Each checked page is compared with all the current code mapped to it.
+const codeFiles = tracked.filter((f) => fs.existsSync(f) && map.some((m) => m.docs.some((d) => docs.includes(d)) && covers(f, m.code)));
+const changedCode = changed.filter((f) => codeFiles.includes(f));
 
 if (docs.length === 0) {
-  fs.writeFileSync(reportPath, "### Docs check\n\nNo code that AGENTS.md maps to a page changed. Nothing to check.\n");
-  console.log("No mapped code changed.");
+  fs.writeFileSync(reportPath, "### Docs check\n\nThis pull request changes no mapped code and no mapped page. Nothing to check.\n");
+  console.log("No mapped code or page changed.");
   process.exit(0);
 }
 
 const section = (tag, path, body) => `<${tag} path="${path}">\n${body}\n</${tag}>`;
 let codeText = codeFiles.map((f) => section("code_file", f, read(f))).join("\n\n");
-if (!all) codeText = `<diff base="${base}">\n${git("diff", `${base}...HEAD`, "--", ...codeFiles)}\n</diff>\n\n${codeText}`;
+if (!all && changedCode.length) codeText = `<diff base="${base}">\n${git("diff", `${base}...HEAD`, "--", ...changedCode)}\n</diff>\n\n${codeText}`;
 const pagesText = docs.map((d) => section("page", d, read(d))).join("\n\n");
 
 const system = `You check whether documentation pages still describe the code correctly.
@@ -57,7 +64,7 @@ a wrong name, value, path, option, trigger, step, default or behaviour, or a cod
 Do not report wording, style, or details the page simply leaves out. Report only what the code shown here proves.
 For every problem, quote the exact text from the page, say what the code does instead, and give the corrected text.`;
 
-const user = `${all ? "Current code" : "A pull request changed this code"}:
+const user = `${all || !changedCode.length ? "Current code" : "A pull request changed this code (diff first, then the full files)"}:
 
 ${codeText}
 
