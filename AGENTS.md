@@ -17,5 +17,5 @@ text, tables and the Mermaid diagram. If no page needs a change, say so in the P
 description with one sentence of reasoning.
 
 ## The check in CI
-Every pull request runs `.github/docs-check/check.mjs`: it sends the changed code and its mapped pages to Claude and
+Every pull request runs `.github/docs-check/check.mjs`: it sends the pages whose code or text changed, with their mapped code, to Claude and
 comments on the pull request when a page no longer matches. Fix the page in the same pull request.

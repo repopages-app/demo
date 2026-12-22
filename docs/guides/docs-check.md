@@ -10,8 +10,8 @@ A page in this space is only useful while it matches the code. The docs check ca
    - .github/workflows/repopages.yml → docs/getting-started.md, docs/how-it-works.md
    ```
 
-2. When a pull request changes a mapped file, the workflow `.github/workflows/docs-check.yml` runs `.github/docs-check/check.mjs`.
-3. The script sends the diff, the changed files and their mapped pages to Claude, and asks for a verdict per page: accurate, or outdated with the exact sentence that is wrong and a corrected version.
+2. When a pull request changes a mapped file or a mapped page, the workflow `.github/workflows/docs-check.yml` runs `.github/docs-check/check.mjs`.
+3. The script sends the pages involved, the code mapped to them and the diff of any changed code to Claude, and asks for a verdict per page: accurate, or outdated with the exact sentence that is wrong and a corrected version.
 4. The verdict is posted as a comment on the pull request, and the check fails when a page is outdated. The author fixes the page in the same pull request.
 5. After the merge, RepoPages publishes the corrected page to Confluence.
 
@@ -25,7 +25,7 @@ flowchart LR
     Merge --> RP[RepoPages publishes to Confluence]
 ```
 
-A pull request that changes no mapped code skips the call. Running the workflow by hand checks every mapping against the whole repository, which is useful after adding new mappings.
+A pull request that changes no mapped code and no mapped page skips the call. A pull request that only edits a page is checked too, so a fix to a page is confirmed before it is published. Running the workflow by hand checks every mapping against the whole repository, which is useful after adding new mappings.
 
 ## Setup
 
