@@ -1,0 +1,9 @@
+{
+  "name": "docs-check",
+  "private": true,
+  "type": "module",
+  "description": "Asks Claude whether the docs mapped in AGENTS.md still match the code a pull request changes.",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0"
+  }
+}
